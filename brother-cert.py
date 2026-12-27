@@ -63,7 +63,12 @@ class Printer:
         self.session.verify = not insecure
         self.session.headers["User-Agent"] = "Mozilla/5.0"
         field = input_attr(self.get(LOGIN), r'\btype=["\']password["\']', "name")
-        response = self.session.post(self.url + LOGIN, data={field: password, "loginurl": LOGIN}, timeout=30, allow_redirects=False)
+        response = self.session.post(
+            self.url + LOGIN, 
+            data={field: password, "loginurl": LOGIN},
+            timeout=30, 
+            allow_redirects=False
+        )
         response.raise_for_status()
         if not any(c.name == "AuthCookie" and c.value for c in self.session.cookies):
             raise RuntimeError("Login failed: no AuthCookie received.")
