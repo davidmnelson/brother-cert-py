@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-# Minimal Python port of Greg Wallace's brother-cert,
-# originally tested and created for MFC-L2710DW;:
+# Minimal Python port of Greg Wallace's brother-cert, originally tested and 
+# created for MFC-L2710DW:
 # https://github.com/gregtwallace/brother-cert
-# Requires Python 3, requests, and OpenSSL.
-# the HL-L3280CDW may use different form fields.
+# Requires Python 3, requests, and OpenSSL. 
+# This version tested on HL-L3280CDW. Other models may use different form fields.
 
 import argparse
 import getpass
@@ -229,14 +229,13 @@ def main():
         help="Printer DNS hostname (no https://)",
     )
     parser.add_argument(
-        "cert",
+        "--cert",
         nargs="?",
-        help="PEM certificate, preferably fullchain",
+        help="Path to file containing PEM certificate, preferably fullchain",
     )
     parser.add_argument(
-        "key",
-        nargs="?",
-        help="PEM private key",
+        "--key",
+        help="Path to file containing PEM private key",
     )
     parser.add_argument(
         "--list",
@@ -265,7 +264,7 @@ def main():
     )
     args = parser.parse_args()
     if not args.list and (not args.cert or not args.key):
-        parser.error("cert and key are required unless using --list")
+        parser.error("--cert and --key are required unless using --list")
 
     if args.password_file:
         password = args.password_file.expanduser().read_text().rstrip("\r\n")
