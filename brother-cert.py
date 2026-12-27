@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-# Minimal Python port of Greg Wallace's brother-cert, originally tested and 
-# created for MFC-L2710DW:
+# Inspired by Greg Wallace's brother-cert, originally for MFC-L2710DW:
 # https://github.com/gregtwallace/brother-cert
-# Requires Python 3, requests, and OpenSSL. 
 # This version tested on HL-L3280CDW. Other models may use different form fields.
+# Requires Python 3, requests, and OpenSSL. 
 
 import argparse
 import getpass
