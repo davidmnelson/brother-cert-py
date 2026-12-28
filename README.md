@@ -8,7 +8,7 @@ A lightweight Python utility for automating TLS certificate installation on Brot
 
 - **`--hostname HOST`**
 
-  Hostname of the printer. Use one that matches the subject/SAN on the TLS cert to be installed.
+  Hostname of the printer. Use one that matches the subject/SAN on the TLS cert to be installed. This is always required, otherwise we won't know which printer to reach out to.
 
 - **`--list`**
 
