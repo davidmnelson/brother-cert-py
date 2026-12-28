@@ -12,7 +12,7 @@ A lightweight Python utility for automating TLS certificate installation on Brot
 
 - **`--list`**
 
-  List existing certificates.
+  List existing certificates installed on the target printer.
 
 - **`--cert FILE`**
 
