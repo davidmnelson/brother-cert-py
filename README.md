@@ -62,13 +62,13 @@ _We're no longer passing the `--insecure` flag because the cert currently instal
 
 This script assumes you have already obtained a suitable certificate via a service like Let's Encrypt, ZeroSSL, and the like.
 
-The ins and outs of that are beyond the scope of this readme, but I recommend using the DNS-01 challenge and a tool like acme.sh. Your printer does not need to be, and _should not be_, accessible to the Internet for this to work.
+The ins and outs of that are beyond the scope of this readme, but I recommend using the DNS-01 challenge and a tool like acme.sh. Your printer does not need to be, and _should not be_, accessible to the Internet.
 
-You could also install a cert from an internal CA, but since the lifetime of those certs can be much longer, automation is less important.
+You could also install a cert from an internal CA, but the lifetime of those certs can be much longer, making this kind of automation less valuable.
 
 ### How and when should I run this?
 
-You could make a bash script that runs brother-cert.py with all your desired flags, then invoke that as the reload command that runs after a successful renewal. Or you could periodically run it as a cron job, and if the local cert matches the installed one nothing happens.
+You could make a bash script that runs brother-cert.py with all your desired flags, then invoke that as the reload command that runs after a successful renewal by acme.sh. Or you could periodically run it as a cron job. If the local cert matches the installed one, nothing happens.
 
 ### But why?
 
