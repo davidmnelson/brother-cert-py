@@ -122,24 +122,58 @@ class Printer:
                 matches.append(cert_id)
         return matches[0] if len(matches) == 1 else None
 
-    def upload(self, p12):
-        before = self.ids()
-        # Preserve the original multipart field order, including the file.
-        self.post(IMPORT, None, files=[
-            ("pageid", (None, "505")),
-            ("CSRFToken", (None, csrf(self.get(IMPORT)))),
-            ("B60a", (None, "")),
-            ("B618", (None, "")),
-            ("hidden_certificate_process_control", (None, "1")),
-            ("B516", ("certkey.p12", p12, "application/octet-stream")),
-            ("B517", (None, "")),
-            ("hidden_cert_import_password", (None, "")),
-        ])
-        time.sleep(10)
-        added = self.ids() - before
-        if len(added) != 1:
-            raise RuntimeError(f"Could not identify new certificate: {added}")
-        return added.pop()
+def upload(self, p12):
+    before = self.ids()
+    page = self.get(IMPORT)
+
+    # Find the certificate import form.
+    form = re.search(
+        r'<form\b[^>]*action="[^"]*import\.html"[^>]*>.*?</form>',
+        page, re.I | re.S,
+    )
+
+    if not form:
+        raise RuntimeError("Certificate import form not found")
+
+    fields = []
+    file_found = False
+
+    # Extract the input fields in their original order.
+    for tag in re.findall(r"<input\b[^>]*>", form.group(), re.I):
+        attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
+
+        name = attrs.get("name")
+        field_type = attrs.get("type")
+
+        if not name:
+            continue
+
+        if field_type == "hidden":
+            value = html.unescape(attrs.get("value", ""))
+            fields.append((name, (None, value)))
+
+        elif field_type == "file":
+            fields.append(
+                (name, ("certkey.p12", p12, "application/octet-stream"))
+            )
+            file_found = True
+
+        elif field_type == "password":
+            fields.append((name, (None, "")))
+
+    if not file_found:
+        raise RuntimeError("Certificate upload field not found")
+
+    self.post(IMPORT, None, files=fields)
+
+    time.sleep(10)
+
+    added = self.ids() - before
+
+    if len(added) != 1:
+        raise RuntimeError(f"Could not identify new certificate: {added}")
+
+    return added.pop()
 
     def activate(self, cert_id):
         page = self.get(SETTINGS)
