@@ -24,7 +24,7 @@ A lightweight Python utility for automating TLS certificate installation on Brot
 
 - **`--password-file FILE`**
 
-  Path to a text file containing your printer's password. As an alternative you can set an environment variable BROTHER_CERT_PASSWORD. If neither is set, then you will be prompted for the password.
+  Path to a text file containing your printer's password. An alternative is to set an environment variable `BROTHER_CERT_PASSWORD` containing the password. If neither is set then you will be prompted for the password, but that's only good for initial setup and testing, not automation.
 
 - **`--insecure`**
 
@@ -65,6 +65,10 @@ This script assumes you have already obtained a suitable certificate via a servi
 The ins and outs of that are beyond the scope of this readme, but I recommend using the DNS-01 challenge and a tool like acme.sh. Your printer does not need to be, and _should not be_, accessible to the Internet for this to work.
 
 You could also install a cert from an internal CA, but since the lifetime of those certs can be much longer, automation is less important.
+
+### How and when should I run this?
+
+You could make a bash script that runs brother-cert.py with all your desired flags, then invoke that as the reload command that runs after a successful renewal. Or you could periodically run it as a cron job, and if the local cert matches the installed one nothing happens.
 
 ### But why?
 
