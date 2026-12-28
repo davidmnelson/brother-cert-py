@@ -164,6 +164,9 @@ class Printer:
         if not file_found:
             raise RuntimeError("Certificate upload field not found")
     
+        if not any(name == "CSRFToken" for name, _ in fields):
+            fields.insert(1, ("CSRFToken", (None, csrf(page))))
+    
         self.post(IMPORT, None, files=fields)
     
         time.sleep(10)
