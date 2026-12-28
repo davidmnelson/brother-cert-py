@@ -7,22 +7,29 @@ Known working models:
 ## Command-line options
 
 - **`--hostname HOST`**
+
   Hostname of the printer. Use one that is valid for the TLS cert.
 
 - **`--list`**
+
   List existing certificates.
 
 - **`--cert FILE`**
+
   Path to certificate file, preferably fullchain.
 
 - **`--key FILE`**
+
   Conditional | Path to private key file.
 
 - **`--password-file FILE`**
+
   Path to a text file containing your printer's password. As an alternative you can set an environment variable BROTHER_CERT_PASSWORD. If neither is set, then you will be prompted for the password.
 
 - **`--insecure`**
+
   Disable TLS verification. Useful for initial setup where the printer has a self-signed cert, or cases where it has expired.
 
 - **`--help`**
+
   Display usage information.
