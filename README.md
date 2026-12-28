@@ -16,11 +16,11 @@ A lightweight Python utility for automating TLS certificate installation on Brot
 
 - **`--cert FILE`**
 
-  Path to certificate file, preferably fullchain.
+  Path to base64-encoded PEM file containing the certificate. Preferably fullchain for maximum compatibility. There is no separate chain/intermediate option.
 
 - **`--key FILE`**
 
-  Conditional | Path to private key file.
+  Path to base64-encoded PEM file containing the private key.
 
 - **`--password-file FILE`**
 
