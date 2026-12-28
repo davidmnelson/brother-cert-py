@@ -72,4 +72,4 @@ You could make a bash script that runs brother-cert.py with all your desired fla
 
 ### But why?
 
-For me it's just the principle of the thing. I want trusted certs everywhere I can get them. If you don't care, that's a perfectly valid choice.
+For me it's just the principle of the thing. I want trusted certs everywhere I can get them. If you think this is a pointless and stupid endeavor, you're probably right.
