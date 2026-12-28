@@ -64,7 +64,7 @@ This script assumes you have already obtained a suitable certificate via a servi
 
 The ins and outs of that are beyond the scope of this readme, but I recommend using the DNS-01 challenge and a tool like acme.sh. Your printer does not need to be, and _should not be_, accessible to the Internet.
 
-You could also install a cert from an internal CA, but the lifetime of those certs can be much longer, making this kind of automation less valuable.
+You could also install a certificate issued by an internal CA. However the lifetime of those certs can be much longer, making this kind of automation less valuable.
 
 ### How and when should I run this?
 
