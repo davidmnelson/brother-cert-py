@@ -73,6 +73,24 @@ class Printer:
         if not any(c.name == "AuthCookie" and c.value for c in self.session.cookies):
             raise RuntimeError("Login failed: no AuthCookie received.")
 
+    def cert_info(self, cert_id):
+        """Return certificate details as a dictionary."""
+    
+        page = self.get(VIEW, params={"idx": cert_id})
+        info = {}
+    
+        for label, value in re.findall(
+            r"<dt\b[^>]*>(.*?)</dt>\s*<dd\b[^>]*>(.*?)</dd>",
+            page, re.I | re.S,
+        ):
+            label = html.unescape(re.sub(r"<[^>]+>", "", label)).strip()
+            value = html.unescape(re.sub(r"<[^>]+>", "", value)).strip()
+    
+            info[label] = value
+    
+        return info
+
+
     def get(self, path, **kwargs):
         return self.request("GET", path, **kwargs)
 
@@ -276,9 +294,19 @@ def main():
         password = os.getenv("BROTHER_CERT_PASSWORD") or getpass.getpass("Printer password: ")
     printer = Printer(args.host, password, args.insecure)
     if args.list:
-        print("Active certificate ID:",
-        printer.id_for_serial(serial(live_cert(args.host))))
-        print("Certificate IDs:", ", ".join(sorted(printer.ids())) or "(none)")
+        active_id = printer.id_for_serial(
+            serial(live_cert(args.host, args.insecure))
+        )
+    
+        for cert_id in sorted(printer.ids()):
+            active = " (Active)" if cert_id == active_id else ""
+            print(f"Certificate ID: {cert_id}{active}")
+    
+            for label, value in printer.cert_info(cert_id).items():
+                print(f"  {label}: {value}")
+    
+            print()
+    
         return
 
     # OpenSSL 3 defaults to modern PKCS#12 encryption. Keep the bundle in memory.
