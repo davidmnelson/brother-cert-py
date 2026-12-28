@@ -1,5 +1,5 @@
 # brother-cert-py
-A lightweight Python utility for automating TLS certificate installation on Brother printers. Useful for shorter-lived certs obtained through services like Let's Encrypt and ZeroSSL. 
+A lightweight Python utility for automating TLS certificate installation on Brother printers. Useful for shorter-lived certs obtained through services like Let's Encrypt and ZeroSSL. Inspired by Greg Wallace's brother-cert, originally for MFC-L2710DW: https://github.com/gregtwallace/brother-cert
 
 ## Known compatible models:
 * HL-L3280CDW
