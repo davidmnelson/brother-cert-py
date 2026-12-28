@@ -39,26 +39,26 @@ A lightweight Python utility for automating TLS certificate installation on Brot
 
 ### Show installed certificates
 
-`brother-cert.py --host printer.example.com --password-file brotherpassword.txt --list`
-
 _Prints out list of installed certificates and indicates which one is active._
+
+`brother-cert.py --host printer.example.com --password-file brotherpassword.txt --list`
 
 ### Initial replacement of stock self-signed cert
 
-`brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt --insecure`
-
 _`--insecure` flag is passed because the existing cert is not trusted by the client.__
 
-### Update cert after renewal
+`brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt --insecure`
 
-`brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt`
+### Install renewed certificate
 
 _We're no longer passing the `--insecure` flag because the cert currently installed is valid and trusted._
+
+`brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt`
 
 
 ## FAQ
 
-### What certificate should I use?
+### What certificate am I supposed to be installing?
 
 This script assumes you have already obtained a suitable certificate via a service like Let's Encrypt, ZeroSSL, and the like.
 
