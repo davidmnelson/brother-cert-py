@@ -8,7 +8,7 @@ A lightweight Python utility for automating TLS certificate installation on Brot
 
 - **`--hostname HOST`**
 
-  Hostname of the printer. Use one that is valid for the TLS cert.
+  Hostname of the printer. Use one that matches the subject/SAN on the TLS cert to be installed.
 
 - **`--list`**
 
@@ -33,3 +33,21 @@ A lightweight Python utility for automating TLS certificate installation on Brot
 - **`--help`**
 
   Display usage information.
+
+## Example usage
+
+`brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt`
+
+## FAQ
+
+### What certificate should I use?
+
+This script assumes you have already obtained a suitable certificate via a service like Let's Encrypt, ZeroSSL, and the like.
+
+The ins and outs of that are beyond the scope of this readme, but I recommend using the DNS-01 challenge and a tool like acme.sh. Your printer does not need to be, and _should not be_, accessible to the Internet for this to work.
+
+You could also install a cert from an internal CA, but since the lifetime of those certs can be much longer, automation is less important.
+
+### But why?
+
+For me it's just the principle of the thing. I want trusted certs everywhere I can get them. If you don't care, that's a perfectly valid choice.
