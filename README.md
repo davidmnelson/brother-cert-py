@@ -46,7 +46,7 @@ _Prints out list of installed certificates and indicates which one is active._
 
 ### Initial replacement of stock self-signed cert
 
-_`--insecure` flag is passed because the existing cert is not trusted by the client.__
+_`--insecure` flag is passed because the existing cert is not trusted by the client._
 
 `brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt --insecure`
 
