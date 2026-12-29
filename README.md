@@ -50,7 +50,7 @@ _Prints out list of installed certificates and indicates which one is active. Al
 
 ### Initial replacement of stock self-signed cert
 
-_`--insecure` flag is passed because the existing cert is not trusted by the client, and --delete-old ensures the old cert is removed after._
+_`--insecure` flag is passed because the existing cert is not trusted by the client, and `--delete-old` ensures the old cert is removed after._
 
 `brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt --insecure --delete-old`
 
