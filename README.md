@@ -56,13 +56,13 @@ _`--insecure` flag is passed because the existing cert is not trusted by the cli
 
 ### Install renewed certificate
 
-_We don't need the `--insecure` flag because the cert currently installed is valid and trusted, and --delete-old ensures the old cert is removed._
+_We don't need the `--insecure` flag because the cert currently installed is valid and trusted, and `--delete-old` ensures the old cert is removed._
 
 `brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt --delete-old`
 
 ### Clean up extra certs after testing or previous failed removal
 
-_You can pass --delete-old without providing a new cert to remove old/reundant certs that we not previously removed. Useful for cleanup after testing or prior failed removal._
+_You can pass `--delete-old` without providing a new cert if you need to remove old/reundant certs that we not previously removed. Useful for cleanup after testing or prior failed removal._
 
 `brother-cert.py --host printer.example.com --password-file brotherpassword.txt --delete-old`
 
