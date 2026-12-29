@@ -27,6 +27,10 @@ Others may work but only those below have been tested. Let me know which ones yo
 
   Path to a text file containing your printer's password. An alternative is to set an environment variable `BROTHER_CERT_PASSWORD` containing the password. If neither is set then you will be prompted for the password, but that's only good for initial setup and testing, not automation.
 
+- **`--delete-old`**
+
+  Removes old/unused certificates. Recommend including this in your normal scripted run to clean up old certs after renewal.
+
 - **`--insecure`**
 
   Disable TLS verification. Useful for initial setup where the printer has a self-signed cert, or cases where it has expired.
@@ -46,15 +50,21 @@ _Prints out list of installed certificates and indicates which one is active._
 
 ### Initial replacement of stock self-signed cert
 
-_`--insecure` flag is passed because the existing cert is not trusted by the client._
+_`--insecure` flag is passed because the existing cert is not trusted by the client, and --delete-old ensures the old cert is removed after._
 
-`brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt --insecure`
+`brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt --insecure --delete-old`
 
 ### Install renewed certificate
 
-_We're no longer passing the `--insecure` flag because the cert currently installed is valid and trusted._
+_We're no longer passing the `--insecure` flag because the cert currently installed is valid and trusted, and --delete-old ensures the old cert is removed.._
 
-`brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt`
+`brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt --delete-old`
+
+### Clean up extra certs after testing or previous failed removal
+
+_You can pass --delete-old without providing a new cert to remove old/reundant certs that we not previously removed. Useful for cleanup after testing or prior failed removal._
+
+`brother-cert.py --host printer.example.com --password-file brotherpassword.txt --delete-old`
 
 
 ## FAQ
