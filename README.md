@@ -5,7 +5,7 @@ A lightweight Python utility for automating TLS certificate installation on Brot
 
 ## Known compatible models:
 Others may work but only those below have been tested. Let me know which ones you've successfully tried and I'll add them.
-* HL-L3280CDW
+* HL-L3280CDW (MAIN 1.41; SUB3 2412091906)
 
 ## Command-line options
 
