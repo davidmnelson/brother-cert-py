@@ -44,7 +44,7 @@ Others may work but only those below have been tested. Let me know which ones yo
 
 ### Show installed certificates
 
-_Prints out list of installed certificates and indicates which one is active._
+_Prints out list of installed certificates and indicates which one is active. Also useful for initial validation that your password is correct and the printer is reachable._
 
 `brother-cert.py --host printer.example.com --password-file brotherpassword.txt --list`
 
@@ -56,7 +56,7 @@ _`--insecure` flag is passed because the existing cert is not trusted by the cli
 
 ### Install renewed certificate
 
-_We're no longer passing the `--insecure` flag because the cert currently installed is valid and trusted, and --delete-old ensures the old cert is removed.._
+_We don't need the `--insecure` flag because the cert currently installed is valid and trusted, and --delete-old ensures the old cert is removed._
 
 `brother-cert.py --key privkey.pem --cert fullchain.pem --host printer.example.com --password-file brotherpassword.txt --delete-old`
 
