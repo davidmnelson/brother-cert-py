@@ -6,6 +6,7 @@
 # Other firmware versions require testing.
 # Requires Python 3, requests, and OpenSSL.
 
+# Standard library
 import argparse
 import getpass
 import html
@@ -15,10 +16,12 @@ import socket
 import ssl
 import subprocess
 import time
-import requests
-from pathlib import Path
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit
+
+# Third-party dependencies
+import requests
 
 LOGIN_PATHS = ("/home/status.html", "/general/status.html")
 CERTS = "/net/security/certificate/certificate.html"
